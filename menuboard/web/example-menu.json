@@ -1,0 +1,27 @@
+{
+ "name": "Your Restaurant", "footer": "Ask your server about today's desserts",
+ "boards": [
+  {"id": "ex1", "title": "Today's Specials", "subtitle": "While they last", "layout": "list",
+   "items": [
+    {"name": "Blackened Fish Tacos", "desc": "Cabbage slaw, lime crema, warm corn tortillas", "price": "$14"},
+    {"name": "Smokehouse Burger", "desc": "Cheddar, bacon, crispy onions, house barbecue sauce", "price": "$15"},
+    {"name": "Loaded Potato Soup", "desc": "Cup or bowl", "price": "$5 / $8"},
+    {"name": "Ribeye Dinner", "desc": "12 oz, garlic butter, two sides", "price": "$29"}
+   ]},
+  {"id": "ex2", "title": "Happy Hour", "subtitle": "Monday to Friday, 3 to 6 PM", "layout": "list",
+   "when": {"type": "days", "days": [1, 2, 3, 4, 5], "start": "15:00", "end": "18:00"},
+   "items": [
+    {"heading": true, "name": "Drinks"},
+    {"name": "Domestic Drafts", "price": "$3"},
+    {"name": "House Wine", "price": "$5"},
+    {"name": "Margaritas", "desc": "Rocks or frozen", "price": "$6"},
+    {"name": "Well Drinks", "price": "$5"},
+    {"heading": true, "name": "Bites"},
+    {"name": "Wings", "desc": "Buffalo, barbecue or dry rub", "price": "$8"},
+    {"name": "Loaded Nachos", "price": "$9"},
+    {"name": "Fried Pickles", "price": "$6"}
+   ]},
+  {"id": "ex3", "title": "Live Music Friday", "subtitle": "8 PM, no cover", "layout": "list",
+   "when": {"type": "days", "days": [5]}, "items": []}
+ ]
+}

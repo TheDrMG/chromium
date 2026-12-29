@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit menu</title>
+<link rel="stylesheet" href="edit.css">
+</head>
+<body>
+<form id="login" hidden>
+  <h1>Edit your menu</h1>
+  <label for="pin">PIN shown on the TV</label>
+  <input id="pin" inputmode="numeric" autocomplete="off" maxlength="12">
+  <button class="primary">Continue</button>
+  <p id="loginerror" role="alert"></p>
+  <p class="help">Can't see a PIN? Press OK on the TV remote.</p>
+</form>
+<div id="app" hidden>
+  <nav id="tabs"></nav>
+  <div id="layout">
+    <section id="previewbox" aria-label="TV preview">
+      <div id="screen"><iframe id="preview" title="TV preview" tabindex="-1"></iframe></div>
+      <div id="previewbar"><button type="button" id="prev">Previous</button><span id="previewlabel"></span><button type="button" id="next">Next</button></div>
+    </section>
+    <main id="main"></main>
+  </div>
+  <div id="savebar" hidden>
+    <button type="button" id="discard">Discard</button>
+    <button type="button" id="publish" class="primary">Update the TV</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="shared.js"></script>
+<script src="edit.js"></script>
+</body>
+</html>

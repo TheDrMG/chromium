@@ -1,0 +1,73 @@
+/* No gap, inset, clamp, aspect-ratio or CSS variables: older TV browsers lack them. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; cursor: none; }
+#stage { position: absolute; left: 50%; top: 50%; overflow: hidden; }
+#bgimage, #bgdim, #boards { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#bgimage { background-size: cover; background-position: center; }
+
+.page { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s;
+  display: flex; flex-direction: column; }
+.page.show { opacity: 1; }
+.building .page { transition: none; }
+.head { flex: none; display: flex; align-items: center; margin-bottom: 1em; }
+.logo { flex: none; height: 4.4em; max-width: 11em; margin-right: 1.4em; object-fit: contain; }
+.title { font-size: 3.5em; line-height: 1.12; font-weight: 700; }
+.subtitle { font-size: 1.35em; line-height: 1.3; margin-top: .15em; }
+.body { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; }
+.fit { width: 100%; }
+
+.list { column-gap: 3.2em; column-fill: balance; }
+.row { display: flex; align-items: center; padding: .42em 0; break-inside: avoid; page-break-inside: avoid; }
+.thumb { flex: none; width: 4.2em; height: 4.2em; margin-right: .9em; border-radius: .3em; background-size: cover; background-position: center; }
+.words { flex: 1 1 0; min-width: 0; }
+.line { display: flex; align-items: baseline; }
+.name { font-size: 1.5em; line-height: 1.25; font-weight: 700; }
+.dots { flex: 1 1 1em; min-width: 1em; margin: 0 .5em; border-bottom: .12em dotted; opacity: .4; }
+.price { flex: none; font-size: 1.5em; line-height: 1.25; font-weight: 700; white-space: nowrap; }
+.desc { font-size: 1.05em; line-height: 1.35; opacity: .85; margin-top: .1em; padding-right: 3em; }
+.section { font-size: 1.9em; line-height: 1.2; padding: .35em 0 .15em; break-inside: avoid; break-after: avoid; }
+.out .name, .out .desc, .out .thumb, .out .photo { opacity: .45; }
+.sold { font-size: 1em; line-height: 1.5; font-weight: 700; padding: .05em .6em; border: .12em solid; border-radius: .3em; white-space: nowrap; }
+
+.cards { position: absolute; left: -.6em; right: -.6em; top: 0; bottom: 0; display: flex; flex-direction: column; }
+.cardrow { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
+.card { flex: none; padding: .6em; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.card .photo { flex: 1 1 0; min-height: 6em; border-radius: .4em; margin-bottom: .6em; background-size: cover; background-position: center; }
+.card .line { justify-content: space-between; }
+.card .price, .card .sold { margin-left: .7em; }
+.card .desc { padding-right: 0; }
+.card.plain { justify-content: center; }
+
+.spot { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: stretch; }
+.spot .photo { flex: 0 0 55%; border-radius: .5em; background-size: cover; background-position: center; }
+.spot .text { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-left: 3em; }
+.spot.nophoto .text { padding: 0; align-items: center; text-align: center; }
+.spot .name { font-size: 3.6em; line-height: 1.1; }
+.spot .desc { font-size: 1.7em; padding: 0; margin: .6em 0; }
+.spot .price { font-size: 3.6em; }
+.spot .sold { font-size: 1.8em; }
+.portrait .spot { flex-direction: column; }
+.portrait .spot .text { padding: 1.5em 0 0; }
+
+.message { justify-content: center; text-align: center; }
+.message .head { flex-direction: column; margin: 0; }
+.message .logo { height: 9em; max-width: 24em; margin: 0 0 1.5em; }
+.message .title { font-size: 6em; line-height: 1.25; padding-bottom: .1em; }
+.message .subtitle { font-size: 2.4em; margin-top: .4em; }
+.poster { background-size: contain; background-position: center; background-repeat: no-repeat; }
+
+#footer { position: absolute; display: flex; align-items: baseline; font-size: 1.2em; line-height: 1.4; }
+#footname, #clock { flex: 1 1 0; white-space: nowrap; }
+#foottext { flex: 0 1 auto; padding: 0 1.5em; text-align: center; }
+#clock { text-align: right; }
+
+#setup { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #14201c; color: #fff;
+  font-family: "Lato", sans-serif; align-items: center; justify-content: center; }
+#setup.show { display: flex; }
+#setup .qr { background: #fff; padding: 1em; border-radius: .6em; margin-right: 3.5em; line-height: 0; }
+#setup .qr svg { width: 17em; height: 17em; }
+#setup .info { max-width: 30em; }
+#setup h1 { font-size: 2.6em; line-height: 1.2; margin-bottom: .5em; }
+#setup p { font-size: 1.3em; line-height: 1.5; margin-bottom: .8em; }
+#setup b { color: #ffd166; font-size: 1.35em; }
+#setup .hint { opacity: .8; font-size: 1.05em; }
